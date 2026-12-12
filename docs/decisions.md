@@ -69,3 +69,7 @@ The development object store is S3-compatible, with private visibility and tenan
 ## DEC-017: Build an accessible bilingual design foundation
 
 The current homepage is a design-system preview with English/Bangla copy, theme controls, semantic structure, visible focus, reduced-motion support, and local/system font fallbacks. Manual keyboard, screen-reader, and contrast review remains outstanding.
+
+## DEC-018: Keep deployment no-cost and protect the existing ERP
+
+Use the already-selected free DuckDNS route and free ACME certificate issuance; do not introduce paid DNS, hosting, or proxy services. The existing ERP site and IIS bindings remain protected. Agent Desk ingress must be a separately reviewed host/SNI route with a tested rollback, and no host changes or cold-start validation occur without an approved maintenance window. The temporary Quick Tunnel is preview-only. Keep DNS credentials in an OS-protected store, never in the repository. See `docs/deployment-design.md` for the conditional Gate 0 draft.
