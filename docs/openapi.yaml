@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: AgentDesk API
+  version: 0.1.0
+  description: |
+    Foundation API contract for AgentDesk. Public channel and billing endpoints are added only after the relevant design and official-provider-document review.
+servers:
+  - url: /
+    description: Relative base URL; deployment hostname is not configured.
+paths:
+  /healthz:
+    get:
+      operationId: getHealth
+      summary: Liveness probe
+      description: Confirms that the Laravel application can serve an HTTP request. Does not probe the database or other dependencies.
+      responses:
+        '200':
+          description: Application process is able to serve requests.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [service, status]
+                properties:
+                  service:
+                    type: string
+                    const: agentdesk
+                  status:
+                    type: string
+                    const: ok
+  /readyz:
+    get:
+      operationId: getReadiness
+      summary: Readiness probe
+      description: Checks database connectivity, required application tables, and database-backed cache/session/queue configuration. The response contains no connection strings or exception details.
+      responses:
+        '200':
+          description: Required dependencies and schema are ready.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
+        '503':
+          description: One or more readiness checks failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadinessResponse'
+components:
+  schemas:
+    ReadinessResponse:
+      type: object
+      additionalProperties: false
+      required: [service, status, checks]
+      properties:
+        service:
+          type: string
+          const: agentdesk
+        status:
+          type: string
+          enum: [ok, degraded]
+        checks:
+          type: object
+          additionalProperties: false
+          required: [database, schema, database_backed_drivers]
+          properties:
+            database:
+              type: string
+              enum: [ok, failed]
+            schema:
+              type: string
+              enum: [ok, failed]
+            database_backed_drivers:
+              type: string
+              enum: [ok, failed]
